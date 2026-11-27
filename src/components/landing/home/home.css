@@ -1,0 +1,1550 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Startseite — Redesign „Pflanztagebuch“
+   Alles hier ist auf `.po` begrenzt und wirkt nur auf der Startseite.
+   Bewegung ausschließlich über transform und opacity.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.po {
+  --papier: #f7f3ec;
+  --flaeche: #fffdf9;
+  --tinte: #14201b;
+  --text: #3b4a43;
+  --gedaempft: #586860;
+  --linie: #e4ddd0;
+  --smaragd: #10b981;
+  --smaragd-tief: #047857;
+  --smaragd-tinte: #05261b;
+  --wald: #0e2a21;
+  --holz: #c8a46a;
+
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --rand: clamp(1rem, 4vw, 2.5rem);
+  --stab: 0px; /* Breite der Randspalte für den Stab */
+  --abschnitt: clamp(4.5rem, 10vw, 9rem);
+  --aus: cubic-bezier(0.23, 1, 0.32, 1);
+
+  background: var(--papier);
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  .po {
+    --stab: 3.5rem;
+  }
+}
+
+.po ::selection {
+  background: #bfead8;
+  color: var(--tinte);
+}
+
+.po :focus-visible {
+  outline: 2px solid var(--smaragd-tief);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.po a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Raster ─────────────────────────────────────────────────────────────── */
+
+.po-wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-left: calc(var(--rand) + var(--stab));
+  padding-right: var(--rand);
+}
+
+.po-sec {
+  position: relative;
+  padding-block: var(--abschnitt);
+}
+
+.po-sec--flaeche {
+  background: var(--flaeche);
+}
+
+/* ── Schrift ────────────────────────────────────────────────────────────── */
+
+/* Vorzeile: wie ein gesprochener Auftakt zur Überschrift gesetzt — gleiche
+   Schrift, kleiner, in Smaragd. Kein Versal-Etikett. */
+.po-dach {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--smaragd-tief);
+}
+
+.po-h2 {
+  margin-top: 0.375rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-einleitung {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--gedaempft);
+}
+
+.po-p {
+  max-width: 38rem;
+  color: var(--text);
+}
+
+.po-klein {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--gedaempft);
+}
+
+/* ── Knopf ──────────────────────────────────────────────────────────────── */
+
+.po-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background: var(--smaragd);
+  color: var(--smaragd-tinte);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 10px 24px -14px rgba(4, 120, 87, 0.7);
+  transition: transform 140ms var(--aus), opacity 140ms var(--aus);
+}
+
+.po-btn svg {
+  flex: none;
+  transition: transform 180ms var(--aus);
+}
+
+.po-btn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .po-btn:hover {
+    opacity: 0.9;
+  }
+  .po-btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.po-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.po-btn--tinte {
+  background: var(--tinte);
+  color: var(--flaeche);
+  box-shadow: none;
+}
+
+/* ── Sanftes Einblenden beim Scrollen (ohne JavaScript) ─────────────────── */
+
+@keyframes po-steigen {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .po-auf {
+      animation: po-steigen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* ══ Der Stab am Rand (Signature-Move) ════════════════════════════════════ */
+
+.po-stab {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  /* Mobil: liegt waagerecht unter der Kopfzeile */
+  top: 4rem;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transition: opacity 500ms var(--aus), transform 1100ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.po-stab__holz {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d9b98a, var(--holz) 40%, #b08c55);
+}
+
+.po-stab__bindung {
+  display: none;
+}
+
+.po-stab__lauf {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.po-stab__blatt {
+  position: absolute;
+  top: -7px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  color: var(--smaragd);
+}
+
+.po-stab.ist-abgelegt {
+  opacity: 0;
+}
+
+@keyframes po-lauf-quer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes po-lauf-hoch {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .po-stab {
+    top: 6.5rem;
+    bottom: 2.25rem;
+    left: calc(var(--rand) + 0.6rem);
+    right: auto;
+    width: 5px;
+    height: auto;
+    transform-origin: 50% 100%;
+  }
+
+  .po-stab__holz {
+    background: linear-gradient(180deg, #dcbd8f, var(--holz) 30%, #ab8650);
+    box-shadow: 1px 0 0 rgba(20, 32, 27, 0.08);
+  }
+
+  .po-stab__bindung {
+    display: block;
+    position: absolute;
+    left: 50%;
+    width: 15px;
+    height: 7px;
+    margin: -3.5px 0 0 -7.5px;
+    border-radius: 3px;
+    background: var(--smaragd);
+    box-shadow: 0 1px 0 rgba(5, 38, 27, 0.25);
+    transition: opacity 400ms var(--aus);
+  }
+
+  .po-stab__blatt {
+    top: -11px;
+    left: 9px;
+    width: 22px;
+    height: 22px;
+    transition: opacity 300ms var(--aus);
+  }
+
+  /* Abschluss erreicht: Der Stab kippt und liegt am unteren Rand. */
+  .po-stab.ist-abgelegt {
+    opacity: 1;
+    transform: rotate(86deg);
+  }
+
+  .po-stab.ist-abgelegt .po-stab__bindung,
+  .po-stab.ist-abgelegt .po-stab__blatt {
+    opacity: 0;
+  }
+
+  .po-stab.ist-weg {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .po-stab__lauf {
+      animation: po-lauf-quer linear both;
+      animation-timeline: scroll(root);
+    }
+    @media (min-width: 1024px) {
+      .po-stab__lauf {
+        animation-name: po-lauf-hoch;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po-stab {
+    transition: opacity 200ms linear;
+  }
+  .po-stab__blatt {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    /* Kein Kippen: Der Stab verschwindet einfach, wenn er nicht mehr nötig ist. */
+    .po-stab.ist-abgelegt {
+      transform: none;
+      opacity: 0;
+    }
+  }
+}
+
+/* ══ 1 · Hero ═════════════════════════════════════════════════════════════ */
+
+.po-hero {
+  position: relative;
+  padding-top: clamp(6.5rem, 12vw, 9.5rem);
+  overflow: clip;
+}
+
+.po-hero__raster {
+  display: grid;
+  gap: 3rem;
+}
+
+.po-pille {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9688rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--smaragd-tief);
+}
+
+.po-pille i {
+  flex: none;
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--holz);
+}
+
+.po-h1 {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 10.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-hero__text {
+  margin-top: 1.5rem;
+  max-width: 31rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.po-hero__cta {
+  margin-top: 2.25rem;
+}
+
+.po-hero__cta .po-klein {
+  margin-top: 1rem;
+  max-width: 27rem;
+}
+
+/* Bühne: drei Ebenen, die sich überlappen und verschieden schnell wandern */
+.po-buehne {
+  position: relative;
+  aspect-ratio: 10 / 11;
+  max-width: 34rem;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.po-buehne__licht {
+  position: absolute;
+  inset: -18% -34% -6% -34%;
+  background: radial-gradient(
+    ellipse 50% 46% at 46% 48%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 253, 249, 0.55) 45%,
+    rgba(255, 253, 249, 0) 100%
+  );
+}
+
+.po-platte {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ece5d8;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 30px 60px -34px rgba(40, 52, 40, 0.55),
+    0 8px 18px -12px rgba(40, 52, 40, 0.35);
+}
+
+.po-platte img {
+  object-fit: cover;
+}
+
+.po-buehne__portraet {
+  top: 0;
+  right: 0;
+  width: 78%;
+  aspect-ratio: 4 / 5;
+}
+
+.po-buehne__pflanze {
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 4 / 5;
+  border: 6px solid var(--flaeche);
+  border-radius: 12px;
+}
+
+@keyframes po-ebene-hinten {
+  to {
+    transform: translateY(70px);
+  }
+}
+@keyframes po-ebene-mitte {
+  to {
+    transform: translateY(26px);
+  }
+}
+@keyframes po-ebene-vorn {
+  to {
+    transform: translateY(-64px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .po-buehne__licht,
+    .po-buehne__portraet,
+    .po-buehne__pflanze {
+      animation: linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 900px;
+    }
+    .po-buehne__licht {
+      animation-name: po-ebene-hinten;
+    }
+    .po-buehne__portraet {
+      animation-name: po-ebene-mitte;
+    }
+    .po-buehne__pflanze {
+      animation-name: po-ebene-vorn;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .po-hero__raster {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: 2rem;
+    min-height: min(46rem, calc(100svh - 9rem));
+  }
+  .po-h1 {
+    font-size: clamp(3rem, 4.35vw, 4.125rem);
+  }
+  .po-h1 span {
+    white-space: nowrap;
+  }
+  .po-buehne {
+    max-width: none;
+    margin-right: calc(var(--rand) * -0.5);
+  }
+  .po-buehne__pflanze {
+    left: -9%;
+    bottom: 3%;
+    width: 42%;
+  }
+}
+
+/* Betreuungsbogen */
+.po-bogen {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  padding-top: 2rem;
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid var(--linie);
+}
+
+.po-bogen__kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.po-bogen__kopf span:first-child {
+  color: var(--smaragd-tief);
+}
+.po-bogen__kopf span:last-child {
+  color: var(--gedaempft);
+  text-align: right;
+}
+
+.po-bogen svg {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 0.5rem;
+  overflow: visible;
+}
+
+.po-bogen__phasen {
+  display: grid;
+  grid-template-columns: 3fr 4fr 4fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.po-bogen__phasen b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.po-bogen__phasen span {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--gedaempft);
+}
+
+.po-bogen__text {
+  margin-top: 1.75rem;
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--gedaempft);
+}
+
+/* ══ 2 · Warum es oft nicht reicht ════════════════════════════════════════ */
+
+.po-zwei {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .po-zwei {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 5rem;
+    align-items: start;
+  }
+  .po-zwei__kopf {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.po-heft > li {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--linie);
+}
+
+.po-heft > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.po-heft__titel {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.1vw, 2.375rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-heft p {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+}
+
+/* ══ 3 · Wendepunkt ═══════════════════════════════════════════════════════ */
+
+.po-wende {
+  background: var(--wald);
+  color: #dfe9e3;
+  padding-block: clamp(6rem, 14vw, 12rem);
+}
+
+.po-wende :focus-visible {
+  outline-color: var(--smaragd);
+}
+
+.po-wende__satz {
+  max-width: 19ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.125rem, 6vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: #f7f3ec;
+  text-wrap: balance;
+}
+
+.po-wende__satz span {
+  display: block;
+  margin-top: 0.35em;
+  color: #6fd9b0;
+}
+
+.po-wende__def {
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(223, 233, 227, 0.2);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.po-wende__def h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6fd9b0;
+}
+
+.po-wende__def p {
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #dfe9e3;
+}
+
+@media (min-width: 1024px) {
+  .po-wende__def {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 5rem;
+  }
+}
+
+/* ══ 4 · Ablauf (Höhepunkt) ═══════════════════════════════════════════════ */
+
+.po-ablauf__kopf {
+  max-width: 40rem;
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.po-ablauf__raster {
+  display: block;
+}
+
+.po-ablauf__buehne {
+  display: none;
+}
+
+.po-etappen > li {
+  padding-block: 2.25rem;
+}
+
+.po-etappen > li:first-child {
+  padding-top: 0;
+}
+
+.po-etappe__bild {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 30rem;
+  width: 100%;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ece5d8;
+}
+
+.po-etappe__bild img {
+  object-fit: cover;
+}
+
+.po-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smaragd-tief);
+}
+
+.po-marke::before {
+  content: "";
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--holz);
+}
+
+.po-etappe__titel {
+  margin-top: 0.875rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-etappe p {
+  margin-top: 1rem;
+  max-width: 33rem;
+}
+
+@media (min-width: 1024px) {
+  .po-ablauf__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 5.5rem;
+    align-items: start;
+  }
+
+  .po-ablauf__buehne {
+    display: block;
+    position: sticky;
+    top: 6.5rem;
+    height: min(44rem, calc(100svh - 9rem));
+  }
+
+  .po-ablauf__stapel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ece5d8;
+    box-shadow: 0 40px 70px -44px rgba(40, 52, 40, 0.6);
+  }
+
+  .po-ablauf__stapel > div {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .po-ablauf__stapel > div.ist-aktiv {
+    opacity: 1;
+  }
+
+  .po-ablauf__stapel img {
+    object-fit: cover;
+  }
+
+  .po-ablauf__stand {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 253, 249, 0.92);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--smaragd-tief);
+  }
+
+  .po-etappe__bild {
+    display: none;
+  }
+
+  .po-etappen > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 82svh;
+    padding-block: 3rem;
+  }
+
+  .po-etappen > li:first-child {
+    min-height: 62svh;
+    justify-content: flex-start;
+    padding-top: 2rem;
+  }
+
+  .po-etappen > li:last-child {
+    min-height: 70svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po-ablauf__stapel > div {
+    transition-duration: 150ms;
+  }
+}
+
+.po-hinweis {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  max-width: 38rem;
+  padding: 1.25rem 0 0;
+  border-top: 2px solid var(--tinte);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ══ CTA-Band ═════════════════════════════════════════════════════════════ */
+
+.po-band__innen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  border-block: 1px solid var(--linie);
+}
+
+.po-band__satz {
+  max-width: 30rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--tinte);
+  text-wrap: balance;
+}
+
+.po-band__zusatz {
+  margin-top: 0.75rem;
+  max-width: 32rem;
+  font-size: 0.9375rem;
+  color: var(--gedaempft);
+}
+
+@media (min-width: 900px) {
+  .po-band__innen {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .po-band__innen .po-btn {
+    flex: none;
+  }
+}
+
+/* ══ 5 · Versprechen ══════════════════════════════════════════════════════ */
+
+.po-zusagen {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.po-phase {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.po-phase + .po-phase {
+  margin-top: 2.5rem;
+}
+
+.po-phase__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smaragd-tief);
+}
+
+.po-phase ol > li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 1.25rem;
+}
+
+.po-phase ol > li + li {
+  border-top: 1px solid var(--linie);
+}
+
+.po-nr {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--smaragd-tief);
+}
+
+.po-phase li p {
+  margin-top: 0.4rem;
+  max-width: 36rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .po-phase {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 5rem;
+  }
+  .po-phase__name {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+    padding-top: 1.6rem;
+  }
+  .po-phase ol > li {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  .po-nr {
+    font-size: 2.5rem;
+  }
+}
+
+.po-nicht {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: 14px;
+  background: var(--tinte);
+  color: #dfe9e3;
+}
+
+.po-nicht h3 {
+  max-width: 22ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: #f7f3ec;
+  text-wrap: balance;
+}
+
+.po-nicht p {
+  margin-top: 1.25rem;
+  max-width: 38rem;
+  text-wrap: pretty;
+  color: #dfe9e3;
+}
+
+/* ══ 6 · Wer dich betreut ═════════════════════════════════════════════════ */
+
+.po-max {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.po-max__bild {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ece5d8;
+}
+
+.po-max__bild img {
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.po-max__unter {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  color: var(--gedaempft);
+}
+
+.po-zitat {
+  margin-top: 2.25rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--holz);
+  max-width: 40rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: var(--tinte);
+  text-wrap: pretty;
+}
+
+.po-quali {
+  margin-top: 2.5rem;
+}
+
+.po-quali > div {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.po-quali p {
+  margin-top: 0.5rem;
+  max-width: 40rem;
+  font-size: 1rem;
+}
+
+.po-stamm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.po-stamm a.po-stamm__btu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  margin: -0.5rem;
+  color: var(--gedaempft);
+}
+
+.po-stamm address {
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--gedaempft);
+}
+
+.po-stamm address b {
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.po-stamm address a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+  font-weight: 600;
+  color: var(--smaragd-tief);
+}
+
+@media (min-width: 1024px) {
+  .po-max {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 5rem;
+    align-items: start;
+  }
+  .po-max__bild {
+    position: sticky;
+    top: 7rem;
+    max-width: none;
+  }
+}
+
+/* ══ 7 · Passt das zu dir ═════════════════════════════════════════════════ */
+
+.po-eignung {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.po-passt {
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+}
+
+.po-passt h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--smaragd-tief);
+}
+
+.po-passt ul {
+  margin-top: 1.5rem;
+}
+
+.po-passt li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding-block: 0.8rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--tinte);
+}
+
+.po-passt li + li {
+  border-top: 1px solid var(--linie);
+}
+
+.po-passt li svg {
+  margin-top: 0.3rem;
+  color: var(--smaragd-tief);
+}
+
+.po-arzt {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--tinte);
+}
+
+.po-arzt h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--tinte);
+}
+
+.po-arzt > p {
+  margin-top: 1rem;
+  font-size: 0.9688rem;
+}
+
+.po-arzt ul {
+  margin-top: 1rem;
+}
+
+.po-arzt li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.9688rem;
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.po-arzt li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--gedaempft);
+}
+
+.po-arzt .po-klein {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .po-eignung {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .po-arzt {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ══ 8 · Preise ═══════════════════════════════════════════════════════════ */
+
+.po-preise__kopf {
+  max-width: 40rem;
+}
+
+.po-karten {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .po-karten {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.po-karte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  border-radius: 14px;
+  background: var(--papier);
+  border: 1px solid var(--linie);
+}
+
+.po-karte--dunkel {
+  background: var(--wald);
+  border-color: var(--wald);
+  color: #dfe9e3;
+}
+
+.po-karte--dunkel :focus-visible {
+  outline-color: var(--smaragd);
+}
+
+.po-karte__label {
+  position: absolute;
+  top: -0.8rem;
+  left: clamp(1.5rem, 3.2vw, 2.5rem);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--smaragd);
+  color: var(--smaragd-tinte);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.po-karte h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--tinte);
+}
+
+.po-karte__unter {
+  margin-top: 0.25rem;
+  font-size: 0.9688rem;
+  color: var(--gedaempft);
+}
+
+.po-karte__preis {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.po-karte__preis b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  color: var(--tinte);
+}
+
+.po-karte__preis span,
+.po-karte__zeile {
+  font-size: 0.875rem;
+  color: var(--gedaempft);
+}
+
+.po-karte__zeile {
+  margin-top: 0.5rem;
+}
+
+.po-karte__unterschied {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linie);
+  flex: 1;
+}
+
+.po-karte__unterschied b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tinte);
+}
+
+.po-karte__unterschied p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.po-karte .po-btn {
+  margin-top: 2rem;
+}
+
+.po-karte__fuss {
+  margin-top: 0.875rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--gedaempft);
+}
+
+.po-karte--dunkel h3,
+.po-karte--dunkel .po-karte__preis b,
+.po-karte--dunkel .po-karte__unterschied b {
+  color: #f7f3ec;
+}
+
+.po-karte--dunkel .po-karte__unter,
+.po-karte--dunkel .po-karte__preis span,
+.po-karte--dunkel .po-karte__zeile,
+.po-karte--dunkel .po-karte__fuss {
+  color: #b9cbc2;
+}
+
+.po-karte--dunkel .po-karte__unterschied {
+  border-color: rgba(223, 233, 227, 0.2);
+}
+
+.po-karte--dunkel .po-karte__unterschied p {
+  color: #dfe9e3;
+}
+
+.po-beide {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.po-beide ul {
+  display: grid;
+}
+
+.po-beide li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--linie);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.po-beide li svg {
+  margin-top: 0.25rem;
+  color: var(--smaragd-tief);
+}
+
+@media (min-width: 1024px) {
+  .po-beide {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 5rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .po-beide ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+
+.po-wahl {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  max-width: 44rem;
+}
+
+.po-wahl p {
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+.po-wahl p strong {
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+.po-bedingungen {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.9063rem;
+  line-height: 1.6;
+  color: var(--gedaempft);
+}
+
+.po-bedingungen strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+@media (min-width: 800px) {
+  .po-bedingungen {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* ══ 9 · FAQ ══════════════════════════════════════════════════════════════ */
+
+.po-faq details {
+  border-bottom: 1px solid var(--linie);
+}
+
+.po-faq details:first-of-type {
+  border-top: 1px solid var(--linie);
+}
+
+.po-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.po-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.po-faq summary svg {
+  flex: none;
+  color: var(--smaragd-tief);
+  transition: transform 200ms var(--aus);
+}
+
+.po-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.po-faq__frage {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  color: var(--tinte);
+}
+
+.po-faq__antwort {
+  max-width: 38rem;
+  text-wrap: pretty;
+  padding-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* ══ 10 · Abschluss ═══════════════════════════════════════════════════════ */
+
+.po-schluss {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: min(52rem, 92svh);
+  padding-block: clamp(5rem, 12vw, 9rem);
+  background: #ebe6dc;
+}
+
+.po-schluss > img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 76% center;
+}
+
+.po-schluss__schleier {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(247, 243, 236, 0.97) 0%,
+    rgba(247, 243, 236, 0.93) 48%,
+    rgba(247, 243, 236, 0.5) 100%
+  );
+}
+
+.po-schluss h2 {
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.375rem, 6.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  color: var(--tinte);
+}
+
+.po-schluss__text {
+  margin-top: 1.5rem;
+  max-width: 28rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.po-schluss .po-btn {
+  margin-top: 2.25rem;
+}
+
+.po-schluss .po-klein {
+  margin-top: 1rem;
+  max-width: 25rem;
+  color: var(--text);
+}
+
+@media (min-width: 800px) {
+  .po-schluss > img {
+    object-position: center;
+  }
+  .po-schluss__schleier {
+    background: linear-gradient(
+      to right,
+      rgba(247, 243, 236, 0.97) 0%,
+      rgba(247, 243, 236, 0.88) 36%,
+      rgba(247, 243, 236, 0.2) 64%,
+      rgba(247, 243, 236, 0) 100%
+    );
+  }
+}

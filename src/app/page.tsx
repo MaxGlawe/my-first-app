@@ -6,17 +6,19 @@ import { Metadata } from "next"
 import { StructuredData } from "@/components/landing/StructuredData"
 import { LandingAnalytics } from "@/components/landing/LandingAnalytics"
 import { LandingHeader } from "@/components/landing/LandingHeader"
-import { HeroSection } from "@/components/landing/HeroSection"
-import { ProblemSection } from "@/components/landing/ProblemSection"
-import { WendepunktSection } from "@/components/landing/WendepunktSection"
-import { JourneySection } from "@/components/landing/JourneySection"
-import { CtaBand } from "@/components/landing/CtaBand"
-import { GarantieSection } from "@/components/landing/GarantieSection"
-import { EignungSection } from "@/components/landing/EignungSection"
-import { CredentialsSection } from "@/components/landing/CredentialsSection"
-import { PricingSection } from "@/components/landing/PricingSection"
-import { FaqSection } from "@/components/landing/FaqSection"
-import { CtaSection } from "@/components/landing/CtaSection"
+import { Hero } from "@/components/landing/home/Hero"
+import { Problem } from "@/components/landing/home/Problem"
+import { Wendepunkt } from "@/components/landing/home/Wendepunkt"
+import { Ablauf } from "@/components/landing/home/Ablauf"
+import { Band } from "@/components/landing/home/Band"
+import { Versprechen } from "@/components/landing/home/Versprechen"
+import { Betreuer } from "@/components/landing/home/Betreuer"
+import { Eignung } from "@/components/landing/home/Eignung"
+import { Preise } from "@/components/landing/home/Preise"
+import { Faq } from "@/components/landing/home/Faq"
+import { Abschluss } from "@/components/landing/home/Abschluss"
+import { Stab } from "@/components/landing/home/Stab"
+import "@/components/landing/home/home.css"
 import { LandingFooter } from "@/components/landing/LandingFooter"
 
 export const metadata: Metadata = {
@@ -73,7 +75,7 @@ export const metadata: Metadata = {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="po min-h-screen flex flex-col">
       <MetaPixel />
       {/* Misst Lesetiefe, aktive Zeit und erreichte Abschnitte — der
           Unterschied zwischen "sofort weg" und "bis zum Preis gelesen".
@@ -88,28 +90,30 @@ export default function LandingPage() {
         <LandingAnalytics />
       </Suspense>
       <LandingHeader />
+      {/* Der Stab am Rand: begleitet die Seite und legt sich am Abschluss ab. */}
+      <Stab ablegenBei="abschluss" verschwindenBei="fusszeile" />
       <main className="flex-1">
-        <HeroSection />
-        <ProblemSection />
-        <WendepunktSection />
-        <JourneySection />
-        <CtaBand
+        <Hero />
+        <Problem />
+        <Wendepunkt />
+        <Ablauf />
+        <Band
           abschnitt="nach-ablauf"
           satz="Klingt das nach dem, was dir bisher gefehlt hat?"
           zusatz="Dann lass uns 20 Minuten sprechen — kostenlos und unverbindlich. Erst wenn du starten möchtest, wählst du ein Paket."
         />
-        <GarantieSection />
-        <CredentialsSection />
-        <CtaBand
-          hell
+        <Versprechen />
+        <Betreuer />
+        <Band
+          flaeche
           abschnitt="nach-therapeut"
           satz="Der schnellste Weg herauszufinden, ob das passt: miteinander reden."
           zusatz="20 Minuten per Video, kostenlos, ohne Verordnung, ohne Wartezeit."
         />
-        <EignungSection />
-        <PricingSection />
-        <FaqSection />
-        <CtaSection />
+        <Eignung />
+        <Preise />
+        <Faq />
+        <Abschluss />
       </main>
       <LandingFooter />
     </div>

@@ -1,23 +1,32 @@
 import Link from "next/link"
 import { ConsentEinstellungenLink } from "@/components/analytics/ConsentBanner"
 import Image from "next/image"
+import { FARBE, SERIF } from "@/components/landing/home/tokens"
 
-// Premium-Markenwelt (Masterclass-Format)
-const PAPER = "#F8F5F0"
-const INK = "#0f172a"
-const BODY = "#334155"
-const MUTED = "#64748b"
-const GREEN = "#2C3E2D"
-const LINE = "#e7e1d6"
+/**
+ * Fußzeile — auch auf den Unterseiten in Gebrauch. Deshalb Tailwind und
+ * Inline-Farben aus `home/tokens.ts`, nichts aus `home.css`.
+ *
+ * Inhalt und Linkziele sind unverändert; neu ist nur die Gestaltung.
+ */
+
+const FOKUS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857]"
+
+const LINK = `inline-block rounded py-1.5 text-[15px] transition-opacity hover:opacity-70 ${FOKUS}`
 
 export function LandingFooter() {
   return (
-    <footer className="border-t" style={{ backgroundColor: PAPER, borderColor: LINE }}>
-      <div className="container mx-auto px-4 py-12 sm:py-16 max-w-6xl">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+    <footer
+      id="fusszeile"
+      className="border-t"
+      style={{ backgroundColor: FARBE.papier, borderColor: FARBE.linie }}
+    >
+      <div className="mx-auto max-w-[78rem] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
+          <div>
+            <div className="mb-5 flex items-center gap-2.5">
               <Image
                 src="/images/physio-logo.png"
                 alt="Physiotherapie Glawe — Logo"
@@ -26,15 +35,18 @@ export function LandingFooter() {
                 className="rounded-xl object-contain"
               />
               <div className="flex flex-col">
-                <span className="font-semibold text-[15px] leading-tight" style={{ color: INK }}>
+                <span
+                  className="text-[17px] leading-tight"
+                  style={{ fontFamily: SERIF, fontWeight: 600, color: FARBE.tinte }}
+                >
                   Praxis OS
                 </span>
-                <span className="text-[10px] leading-tight" style={{ color: MUTED }}>
+                <span className="text-[11px] leading-tight" style={{ color: FARBE.gedaempft }}>
                   by Physiotherapie Glawe
                 </span>
               </div>
             </div>
-            <p className="text-sm leading-relaxed max-w-sm" style={{ color: BODY }}>
+            <p className="max-w-sm text-[15px] leading-relaxed" style={{ color: FARBE.text }}>
               Professionelle Online-Physiotherapie. Heilpraktiker-Behandlung per
               Video, individuelle Trainingspläne und persönliche Betreuung —
               alles in einer App.
@@ -43,10 +55,13 @@ export function LandingFooter() {
 
           {/* Produkt */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: INK }}>
+            <h3
+              className="mb-3 text-xs font-semibold uppercase tracking-[0.14em]"
+              style={{ color: FARBE.tinte }}
+            >
               Produkt
             </h3>
-            <ul className="space-y-2.5">
+            <ul>
               {[
                 // Beim Menue-Umbau uebersehen: "#features", "#vorteile" und
                 // "#preise" zeigten auf Sektionen, die es nicht mehr gibt
@@ -62,11 +77,7 @@ export function LandingFooter() {
                 { label: "Für Unternehmen", href: "/unternehmen" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm transition-colors hover:opacity-80"
-                    style={{ color: MUTED }}
-                  >
+                  <Link href={l.href} className={LINK} style={{ color: FARBE.gedaempft }}>
                     {l.label}
                   </Link>
                 </li>
@@ -74,20 +85,20 @@ export function LandingFooter() {
               {/* Die Einwilligung muss jederzeit widerrufbar sein — § 7 Abs. 3
                   DSGVO. Ohne diesen Link waere die Zustimmung endgueltig. */}
               <li>
-                <ConsentEinstellungenLink
-                  className="text-sm transition-colors hover:opacity-80"
-                  style={{ color: MUTED }}
-                />
+                <ConsentEinstellungenLink className={LINK} style={{ color: FARBE.gedaempft }} />
               </li>
             </ul>
           </div>
 
           {/* Behandlung */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: INK }}>
+            <h3
+              className="mb-3 text-xs font-semibold uppercase tracking-[0.14em]"
+              style={{ color: FARBE.tinte }}
+            >
               Behandlung
             </h3>
-            <ul className="space-y-2.5">
+            <ul>
               {[
                 { label: "Alle Beschwerden", href: "/beschwerden" },
                 { label: "Rückenschmerzen", href: "/beschwerden/rueckenschmerzen" },
@@ -96,11 +107,7 @@ export function LandingFooter() {
                 { label: "Physiotherapie in deiner Stadt", href: "/online-physiotherapie" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm transition-colors hover:opacity-80"
-                    style={{ color: MUTED }}
-                  >
+                  <Link href={l.href} className={LINK} style={{ color: FARBE.gedaempft }}>
                     {l.label}
                   </Link>
                 </li>
@@ -110,21 +117,20 @@ export function LandingFooter() {
 
           {/* Rechtliches */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: INK }}>
+            <h3
+              className="mb-3 text-xs font-semibold uppercase tracking-[0.14em]"
+              style={{ color: FARBE.tinte }}
+            >
               Rechtliches
             </h3>
-            <ul className="space-y-2.5">
+            <ul>
               {[
                 { label: "Impressum", href: "/impressum" },
                 { label: "Datenschutz", href: "/datenschutz" },
                 { label: "AGB", href: "/agb" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    className="text-sm transition-colors hover:opacity-80"
-                    style={{ color: MUTED }}
-                  >
+                  <Link href={l.href} className={LINK} style={{ color: FARBE.gedaempft }}>
                     {l.label}
                   </Link>
                 </li>
@@ -135,21 +141,25 @@ export function LandingFooter() {
 
         {/* Bottom */}
         <div
-          className="mt-12 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3"
-          style={{ borderColor: LINE }}
+          className="mt-14 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center"
+          style={{ borderColor: FARBE.linie }}
         >
-          <div className="text-center sm:text-left">
-            <p className="text-xs font-medium" style={{ color: BODY }}>
+          <div>
+            <p className="text-[13px] font-medium" style={{ color: FARBE.text }}>
               Praxis OS — ein Produkt der Physiotherapie Glawe.
             </p>
-            <p className="text-xs mt-1" style={{ color: MUTED }}>
+            <p className="mt-1 text-[13px]" style={{ color: FARBE.gedaempft }}>
               &copy; {new Date().getFullYear()} Physiotherapie Glawe. Alle Rechte
               vorbehalten.
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2 w-2 rounded-full animate-dot-pulse" style={{ backgroundColor: GREEN }} />
-            <span className="text-xs" style={{ color: MUTED }}>
+          <div className="flex items-center gap-2">
+            <div
+              aria-hidden
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: FARBE.smaragd }}
+            />
+            <span className="text-[13px]" style={{ color: FARBE.gedaempft }}>
               Alle Systeme verfügbar
             </span>
           </div>
